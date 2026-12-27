@@ -511,12 +511,12 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 // typing roles
 (function(){
-  var roles = ["Senior Full Stack Developer","Node.js / TypeScript Engineer","Vue.js Frontend Developer","Laravel / PHP Developer","API & Microservices Builder"];
+  var roles = ["Senior Full Stack Developer","Node.js / TypeScript Engineer","Vue.js Frontend Developer","Laravel / PHP Developer","REST API & Microservices Builder"];
   var el = document.getElementById('typed'), ri = 0, ci = roles[0].length, del = false;
   function tick(){
     var word = roles[ri];
-    if(!del){ ci++; if(ci >= word.length){ ci = word.length; del = true; return setTimeout(tick, 3200); } }
-    else { ci--; if(ci <= 0){ ci = 0; del = false; ri = (ri + 1) % roles.length; } }
+    if (!del) { ci++; el.textContent = roles[ri].slice(0, ci) || "\u00a0"; if (ci >= word.length) { ci = word.length; del = true; return setTimeout(tick, 3200); } }
+    else { ci--; if (ci <= 0) { ci = 0; del = false; ri = (ri + 1) % roles.length; } }
     el.textContent = roles[ri].slice(0, ci) || "\u00a0";
     setTimeout(tick, del ? 38 : 72);
   }
